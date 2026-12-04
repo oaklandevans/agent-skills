@@ -1,75 +1,44 @@
 # Template
 
-Copy only the sections the feature needs. Delete the guidance in italics.
+Use all seven headings, in this order. Replace the italic guidance with
+bullets, or with "Not specified." when a section doesn't apply.
 
 ```markdown
-# <Feature name>: tech design
+# <Feature name>: UI tech design
 
-Status: Draft | In review | Approved · Owner: <name> · Updated: <date>
+## 1. Core objective and scope
 
-## Problem
+_At most two sentences: what is being built, and the explicit out-of-scope boundaries._
 
-_One to three sentences: what is wrong or missing, for whom, and why now._
+## 2. Component architecture and state
 
-## Goals
+- _Key components, new or changed, and their hierarchy._
+- _Local vs. global state: what lives where and who owns it._
+- _Routing changes: routes, params, guards, lazy loading._
 
-- _Measurable outcome._
+## 3. Data and API contracts
 
-## Non-goals
+- _Required endpoints, with request payloads and expected responses._
+- _Data transformations between the API and the UI._
 
-- _What a reader might expect that this deliberately leaves out._
+## 4. UI states and edge cases
 
-## Design
+- _Loading, empty, error and offline handling._
+- _Boundary states: limits, long or missing values, permissions, concurrency._
 
-### Components
+## 5. Dependencies and feature flags
 
-_New or changed components only. A table, or an indented tree if nesting matters._
+- _Third-party libraries and shared internal packages._
+- _Rollout flags and environment variables._
 
-| Component | New/changed | Responsibility |
-|---|---|---|
+## 6. Non-functional and accessibility requirements
 
-### State and data flow
+- _Performance budgets and caching rules._
+- _Responsive breakpoints._
+- _Keyboard and screen-reader requirements._
 
-_Where each piece of state lives, who owns it, how it changes and how it reaches the UI.
-Include loading, empty and error states._
+## 7. Testing and telemetry
 
-### Routing
-
-_New or changed routes, guards, params and lazy loading._
-
-### API contracts
-
-_Endpoints called or added, with request and response shapes. Link to
-existing specs instead of copying them._
-
-### Accessibility
-
-_Keyboard flow, focus handling, ARIA roles and labels, and anything beyond
-the project's usual standard._
-
-### Performance
-
-_Only if there is a real concern: bundle size, rendering cost, data volume,
-caching._
-
-## Alternatives considered
-
-- _Option: one line on why it lost._
-
-## Rollout
-
-_Feature flags, migration, backward compatibility, analytics._
-
-## Testing
-
-_What is tested at which level (unit, component, end-to-end), and any
-hard-to-test cases._
-
-## Risks
-
-- _Risk: mitigation._
-
-## Open questions
-
-- _Question: who decides, and by when._
+- _Required unit and end-to-end test scenarios._
+- _Analytics events to fire, with names and properties._
 ```

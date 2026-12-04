@@ -1,71 +1,72 @@
 ---
 name: writing-concise-ui-tech-designs
-description: Write a short UI or frontend technical design document that holds only what reviewers and implementers need, with no filler. Covers components, state and data flow, routing, API contracts, accessibility, testing, risks and open questions. Use when asked to "write a tech design", "write a design doc", "draft a technical spec", "write an RFC" or "plan the architecture" for a UI feature, page, screen or frontend change, or to tighten or shorten an existing design doc.
+description: Write a concise UI or frontend technical design document (TDD), or condense an existing one into a short implementation summary, keeping only what an engineer needs to build, integrate and test the feature. Uses seven fixed sections: scope, component architecture and state, data and API contracts, UI states and edge cases, dependencies and feature flags, non-functional and accessibility requirements, and testing and telemetry. Use when asked to "write a tech design", "write a design doc", "draft a TDD", "write a technical spec" or "plan the architecture" for a UI feature, page or frontend change, or to "condense", "summarize", "shorten" or "tighten" an existing design doc.
 ---
 
 # Writing concise UI tech designs
 
-A design doc is for making decisions and agreeing on contracts before
-building. Every sentence must help a reviewer approve the design or help an
-engineer build it. Cut everything else.
+Read and write as a senior staff frontend engineer would. The output is a
+high-signal implementation summary: every bullet must help an engineer
+build, integrate or test the feature. Cut everything else.
 
-## 1. Gather the facts first
+## Two modes
 
-Before writing, find out:
+- **Write a new doc.** First gather the facts: the problem, what is in and
+  out of scope, which decisions are made, and how the codebase already
+  handles similar things (search for existing components, state handling,
+  routing, API clients and tests, and read the project's conventions). Ask
+  the user only what you can't find out yourself.
+- **Condense an existing doc.** Read the whole source, then extract only
+  the required technical information into the format below. Don't add
+  anything the source doesn't say.
 
-- The problem, who has it, and what "done" looks like.
-- What is in scope and what is not.
-- How the codebase already does similar things: search for existing
-  components, state handling, routing, API clients and test patterns, and
-  read the project's own conventions (README, contributing guide, lint and
-  style config).
-- Which decisions are already made, and which are still open.
+In both modes, never invent requirements, numbers, endpoints or names.
 
-Ask the user only about what you can't find out yourself. Don't invent
-requirements, numbers or APIs: list unknowns as open questions.
+## Output format
 
-## 2. Write it
+Use exactly the seven headings in `references/template.md`, in that order,
+with concise bullet points under each. If a section doesn't apply or the
+source says nothing about it, write "Not specified." under the heading.
 
-Use the template in `references/template.md`. Include a section **only if
-the feature needs it**. Leave a section out entirely rather than writing
-"N/A" or "None".
+Put an unresolved question as an **Open:** bullet in the section it affects,
+naming who decides it.
 
-Follow the project's existing frameworks, patterns and naming. Point to the
-existing code to follow (by relative path) instead of describing a pattern
-again.
+## Always leave out
 
-## 3. Rules for concise wording
+- Product marketing language, business background, user personas and
+  historical context.
+- Redundant explanations, meeting notes and resolved open questions.
+- Boilerplate sections, such as standard legal compliance or generic
+  security statements, unless they set a specific, non-standard requirement
+  for this UI.
+- Rejected alternatives, unless one is likely to be raised again in code
+  review. Then give it one line.
 
-- **Decisions, not implementation.** State what was chosen and, in one
-  clause, why. Leave the "how" to the code.
-- **No code**, except interfaces, type signatures and API shapes that others
-  depend on.
-- **One idea per bullet**, and a bullet or table over a paragraph.
+## Wording rules
+
+- **Decisions, not implementation.** State what was chosen and, in at most
+  one clause, why.
+- **No code**, except interfaces, type signatures and payload shapes that
+  others depend on.
+- **One idea per bullet.** Use a table only when bullets would repeat the
+  same fields.
 - **Plain, short words.** "Use" not "utilize", "to" not "in order to".
-- **No filler:** no background the reader already knows, no restating the
-  title, no "this document describes", no marketing language, no
-  closing summary.
-- **No hedging.** Write "X does Y", not "X should probably do Y". Put real
-  uncertainty under Open questions.
-- **Name things exactly:** component, route, endpoint and field names as
-  they will appear in code.
-- **Diagrams only when a list can't show it**, such as a component tree more
-  than two levels deep or a multi-step data flow. Use a text format (Mermaid
-  or an indented list).
-- **Alternatives:** list only the ones a reviewer would actually raise, with
-  one line each on why they lost.
+- **No filler or hedging.** Write "X does Y", not "this section describes"
+  or "X should probably do Y".
+- **Exact names:** components, routes, endpoints, fields, flags and events
+  exactly as they appear in code.
+- **Point to existing code** by relative path instead of describing a
+  pattern again, and follow the project's existing frameworks and naming.
 
-Aim for one to two pages. If it runs longer, the feature probably needs
-splitting into separate docs.
+## Before handing it over
 
-## 4. Edit before handing it over
+Reread every bullet and ask: "Would an engineer building, integrating or
+testing this miss it if it were gone?" Delete it if not. Then check that:
 
-Reread the draft and, for each sentence, ask: "Would a reviewer or
-implementer miss this if it were gone?" Delete it if not. Then check:
+- The objective is at most two sentences, out-of-scope boundaries included.
+- All seven headings are present, in order.
+- Nothing contradicts the project's conventions without saying why.
 
-- Every requirement in scope maps to something in the design.
-- Every open question names who decides it.
-- Nothing contradicts the project's existing conventions without saying why.
-
-Save the doc where the project keeps design docs (look for a `docs/`,
-`design/` or `rfcs/` folder), or ask the user where it should go.
+When writing a new doc, save it where the project keeps design docs (look
+for a `docs/`, `design/` or `rfcs/` folder), or ask the user where it should
+go. When condensing, return the summary unless the user asks for a file.
