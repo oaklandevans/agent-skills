@@ -1,6 +1,6 @@
-# Once a week, re-copy the skills in upstream.txt and open a pull request
-# if any of them changed upstream. Review the PR before merging: it brings
-# in other people's content.
+# Run by hand from the Actions tab: re-copy the skills in upstream.txt and
+# open a pull request if any of them changed upstream. Review the PR before
+# merging: it brings in other people's content.
 #
 # Needs "Allow GitHub Actions to create and approve pull requests" turned on
 # in Settings → Actions → General. Without it the job pushes the branch and
@@ -8,8 +8,6 @@
 name: Sync upstream skills
 
 on:
-  schedule:
-    - cron: "0 9 * * 1" # Mondays 09:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -58,7 +56,7 @@ jobs:
           git switch -c "$BRANCH"
           git add -A
           git commit -m "Sync upstream skills"
-          # This branch belongs to the workflow; replace last week's if unmerged.
+          # This branch belongs to the workflow; replace the last run's if unmerged.
           git push --force origin "$BRANCH"
 
           # Pushes and PRs made with this workflow's token don't trigger other
@@ -70,7 +68,7 @@ jobs:
             echo "Updated the open upstream-sync pull request."
             exit 0
           fi
-          body="Weekly run of \`./sync-upstream.sh\`. \`./install.sh --check\` passed.
+          body="Manual run of \`./sync-upstream.sh\`. \`./install.sh --check\` passed.
 
           Review the diff before merging: it brings in content from other repos."
           if ! gh pr create --base main --head "$BRANCH" --title "Sync upstream skills" --body "$body"; then
