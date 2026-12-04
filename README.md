@@ -54,12 +54,12 @@ open a pull request:
 ./sync-upstream.sh
 ```
 
-A GitHub Actions workflow
-([`sync-upstream.yml`](.github/workflows/sync-upstream.yml)) also does this
-every Monday and opens a pull request when something changed. It needs
-**Allow GitHub Actions to create and approve pull requests** turned on in the
-repo's Settings → Actions → General. You can also run it by hand from the
-Actions tab.
+Nothing syncs on a schedule. If you'd rather have GitHub do the work, run
+the [`sync-upstream.yml`](.github/workflows/sync-upstream.yml) workflow by
+hand from the Actions tab: it opens a pull request when something changed. It
+needs **Allow GitHub Actions to create and approve pull requests** turned on
+in the repo's Settings → Actions → General, and you'll have to approve the
+PR's Check run before it can merge.
 
 Don't edit those folders by hand: the next sync overwrites them. To add
 another skill, add a line to `upstream.txt` (only for licenses that allow

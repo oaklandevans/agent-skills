@@ -77,5 +77,6 @@ no vendor-specific fields. Run `./install.sh --check` before committing.
 
 Folders listed in `upstream.txt` are copies of other repos' skills. Don't edit
 them by hand; `./sync-upstream.sh` overwrites them with the latest upstream
-version. A weekly workflow (`.github/workflows/sync-upstream.yml`) runs it and
-opens an `upstream-sync` pull request; review that diff like any other.
+version. Syncing is manual: the user runs it locally, or runs the
+`.github/workflows/sync-upstream.yml` workflow by hand, which opens an
+`upstream-sync` pull request. Review that diff like any other.
