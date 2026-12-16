@@ -27,3 +27,11 @@ principle-boundary-discipline https://github.com/cursor/plugins pstack/skills/pr
 blast-radius https://github.com/cursor/plugins pstack/skills/blast-radius https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
 how https://github.com/cursor/plugins pstack/skills/how https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
 why https://github.com/cursor/plugins pstack/skills/why https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
+subagent-driven-development https://github.com/obra/superpowers skills/subagent-driven-development https://raw.githubusercontent.com/obra/superpowers/main/LICENSE
+using-git-worktrees https://github.com/obra/superpowers skills/using-git-worktrees https://raw.githubusercontent.com/obra/superpowers/main/LICENSE
+accessibility https://github.com/addyosmani/web-quality-skills skills/accessibility https://raw.githubusercontent.com/addyosmani/web-quality-skills/main/LICENSE
+best-practices https://github.com/addyosmani/web-quality-skills skills/best-practices https://raw.githubusercontent.com/addyosmani/web-quality-skills/main/LICENSE
+core-web-vitals https://github.com/addyosmani/web-quality-skills skills/core-web-vitals https://raw.githubusercontent.com/addyosmani/web-quality-skills/main/LICENSE
+performance https://github.com/addyosmani/web-quality-skills skills/performance https://raw.githubusercontent.com/addyosmani/web-quality-skills/main/LICENSE
+seo https://github.com/addyosmani/web-quality-skills skills/seo https://raw.githubusercontent.com/addyosmani/web-quality-skills/main/LICENSE
+web-quality-audit https://github.com/addyosmani/web-quality-skills skills/web-quality-audit https://raw.githubusercontent.com/addyosmani/web-quality-skills/main/LICENSE
