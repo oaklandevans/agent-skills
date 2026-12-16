@@ -27,3 +27,4 @@ principle-boundary-discipline https://github.com/cursor/plugins pstack/skills/pr
 blast-radius https://github.com/cursor/plugins pstack/skills/blast-radius https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
 how https://github.com/cursor/plugins pstack/skills/how https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
 why https://github.com/cursor/plugins pstack/skills/why https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
+last30days https://github.com/mvanhorn/last30days-skill skills/last30days https://raw.githubusercontent.com/mvanhorn/last30days-skill/main/LICENSE

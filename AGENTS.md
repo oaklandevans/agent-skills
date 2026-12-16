@@ -63,7 +63,9 @@ private IP addresses and risky file types such as `.env` or `*.pem`.
   review above: it can't recognize client names, internal URLs or private
   context.
 - If it flags something that is genuinely safe (for example a placeholder),
-  add `privacy-check: allow` to that line. Don't use `git commit --no-verify`
+  add `privacy-check: allow` to that line. In a folder listed in
+  `upstream.txt`, which a sync overwrites, list the line in
+  `.githooks/privacy-allow.txt` instead. Don't use `git commit --no-verify`
   unless the user explicitly asks you to.
 - GitHub Actions runs `./install.sh --check` on every pull request
   (`.github/workflows/check.yml`). If it fails, fix the problem on the branch
