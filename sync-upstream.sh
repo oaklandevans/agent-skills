@@ -6,6 +6,11 @@
 # Local edits to those folders are overwritten, so change them upstream
 # instead.
 #
+# The one change made to upstream files: SKILL.md frontmatter keeps only the
+# standard fields (the same list install.sh --check allows). Vendor fields
+# such as disable-model-invocation are removed, so every agent loads the
+# skill the same way. UPSTREAM.md names the fields that were removed.
+#
 # Usage: ./sync-upstream.sh            sync every skill in upstream.txt
 #        ./sync-upstream.sh <folder>   sync just that one
 #
@@ -22,6 +27,28 @@ done
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
+
+# Print SKILL.md ($1) with only the standard top-level frontmatter fields.
+# A field's continuation lines (indented, list items) go with it. The names
+# of removed fields are written to $2, one per line.
+standard_fields=" name description license compatibility metadata "
+trim_frontmatter() {
+  : > "$2"
+  awk -v allowed="$standard_fields" -v removed="$2" '
+    NR == 1 && $0 == "---" { fm = 1; keep = 1; print; next }
+    fm && $0 == "---"      { fm = 0; print; next }
+    fm {
+      if (match($0, /^[A-Za-z0-9_-]+:/)) {
+        key = substr($0, 1, RLENGTH - 1)
+        keep = index(allowed, " " key " ") > 0
+        if (!keep) print key > removed
+      }
+      if (keep) print
+      next
+    }
+    { print }
+  ' "$1"
+}
 
 synced=0
 while read -r folder url path license_url; do
@@ -45,6 +72,10 @@ while read -r folder url path license_url; do
   [ ! -d "$dest" ] || mv "$dest" "$old"
   mkdir -p "$dest"
   cp -R "$src"/. "$dest"/
+
+  trim_frontmatter "$dest/SKILL.md" "$tmp/removed" > "$tmp/SKILL.md"
+  cat "$tmp/SKILL.md" > "$dest/SKILL.md"
+  removed="$(sed 's/.*/`&`/' "$tmp/removed" | paste -sd, - | sed 's/,/, /g')"
 
   if [ ! -f "$dest/LICENSE" ] && [ ! -f "$dest/LICENSE.txt" ]; then
     if [ -n "${license_url:-}" ]; then
@@ -71,6 +102,15 @@ while read -r folder url path license_url; do
 
 This skill is copied from [$url]($url/tree/$commit/$path)
 at commit \`$commit\`. See \`$license_file\` for its terms.
+EOF
+  if [ -n "$removed" ]; then
+    cat >> "$dest/UPSTREAM.md" <<EOF
+
+\`sync-upstream.sh\` removed these non-standard fields from the SKILL.md
+frontmatter: $removed.
+EOF
+  fi
+  cat >> "$dest/UPSTREAM.md" <<EOF
 
 Don't edit it here: \`sync-upstream.sh\` overwrites this folder. Send changes
 upstream instead.
@@ -80,6 +120,7 @@ EOF
   else
     echo "✓ $folder ← $url ($path @ ${commit:0:7})"
   fi
+  [ -z "$removed" ] || echo "  removed frontmatter fields: $removed"
   synced=$((synced+1))
 done < "$MANIFEST"
 
