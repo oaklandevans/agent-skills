@@ -33,6 +33,7 @@ Start `SKILL.md` with YAML frontmatter containing only these fields:
 Do not add vendor-specific fields such as `allowed-tools`, `model` or
 `disable-model-invocation`. Some agents ignore them and others don't, so the
 skill would behave differently depending on where it runs.
+`./install.sh --check` fails on any field not listed above.
 
 ## Body
 

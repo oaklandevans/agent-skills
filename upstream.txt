@@ -19,3 +19,11 @@ receiving-code-review https://github.com/obra/superpowers skills/receiving-code-
 finishing-a-development-branch https://github.com/obra/superpowers skills/finishing-a-development-branch https://raw.githubusercontent.com/obra/superpowers/main/LICENSE
 playwright-expert https://github.com/jeffallan/claude-skills plugin/skills/playwright-expert https://raw.githubusercontent.com/jeffallan/claude-skills/main/LICENSE
 frontend-design   https://github.com/anthropics/skills       skills/frontend-design
+unslop https://github.com/cursor/plugins pstack/skills/unslop https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
+technical-writing https://github.com/cursor/plugins pstack/skills/technical-writing https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
+typescript-best-practices https://github.com/cursor/plugins pstack/skills/typescript-best-practices https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
+principle-type-system-discipline https://github.com/cursor/plugins pstack/skills/principle-type-system-discipline https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
+principle-boundary-discipline https://github.com/cursor/plugins pstack/skills/principle-boundary-discipline https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
+blast-radius https://github.com/cursor/plugins pstack/skills/blast-radius https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
+how https://github.com/cursor/plugins pstack/skills/how https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE
+why https://github.com/cursor/plugins pstack/skills/why https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE

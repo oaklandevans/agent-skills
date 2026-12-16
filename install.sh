@@ -37,6 +37,17 @@ for skill_md in "$REPO_DIR"/*/SKILL.md; do
   if [ -z "$desc" ] || [ ${#desc} -gt 1024 ]; then
     echo "✗ $folder: description is required (max 1024 chars)"; errors=$((errors+1))
   fi
+  # Only standard fields, so every agent treats the skill the same way.
+  # sync-upstream.sh removes other fields from upstream skills using the same list.
+  extra="$(awk 'NR == 1 && $0 == "---" { fm = 1; next }
+                fm && $0 == "---" { exit }
+                fm && match($0, /^[A-Za-z0-9_-]+:/) {
+                  key = substr($0, 1, RLENGTH - 1)
+                  if (key !~ /^(name|description|license|compatibility|metadata)$/) printf "%s ", key
+                }' "$skill_md")"
+  if [ -n "$extra" ]; then
+    echo "✗ $folder: non-standard frontmatter field(s): ${extra% } (allowed: name, description, license, compatibility, metadata)"; errors=$((errors+1))
+  fi
   skills+=("$folder")
 done
 
