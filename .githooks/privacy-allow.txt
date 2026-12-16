@@ -1,0 +1,20 @@
+# Lines the privacy check (.githooks/pre-commit) skips. Use this only for
+# files that can't carry a "privacy-check: allow" comment, such as upstream
+# copies that sync-upstream.sh overwrites. Everywhere else, use the comment.
+#
+# Format: <path>: <the flagged line, exactly as it is in the file>
+# Entries match the whole line, so if upstream changes a line, the check
+# flags it again. Review the new line before you update its entry.
+
+# last30days: an environment variable reference, not a password.
+last30days/references/save-html-brief.md:   LAST30DAYS_PUBLISH_PASSWORD="${LAST30DAYS_PUBLISH_PASSWORD:-${PUBLISH_PASSWORD:-}}" \
+
+# last30days: example addresses in a comment that documents a regex.
+last30days/scripts/lib/entity_extract.py: # emails (hello@gmail.com) and fediverse addresses (@dev@mastodon.social), and
+last30days/scripts/lib/entity_extract.py: # A local part can end in punctuation (contact-@gmail.com). Check at the
+
+# last30days: a reserved .invalid test address in a test fixture.
+last30days/scripts/lib/grok_audit.py:         "user_id": zero, "email": "audit@example.invalid", "first_name": "Audit",
+
+# last30days: an example Windows path in a code comment.
+last30days/scripts/lib/health.py:         # (a C:\Users\O'Brien path would otherwise end the string early).

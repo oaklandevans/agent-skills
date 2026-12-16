@@ -6,10 +6,13 @@
 # Local edits to those folders are overwritten, so change them upstream
 # instead.
 #
-# The one change made to upstream files: SKILL.md frontmatter keeps only the
-# standard fields (the same list install.sh --check allows). Vendor fields
-# such as disable-model-invocation are removed, so every agent loads the
-# skill the same way. UPSTREAM.md names the fields that were removed.
+# Two things differ from a plain copy:
+# - Files the upstream repo marks `export-ignore` in .gitattributes (demo
+#   media, tests and the like) are left out, the same as `git archive` does.
+# - SKILL.md frontmatter keeps only the standard fields (the same list
+#   install.sh --check allows). Vendor fields such as disable-model-invocation
+#   are removed, so every agent loads the skill the same way. UPSTREAM.md
+#   names the fields that were removed.
 #
 # Usage: ./sync-upstream.sh            sync every skill in upstream.txt
 #        ./sync-upstream.sh <folder>   sync just that one
@@ -71,7 +74,11 @@ while read -r folder url path license_url; do
   rm -rf "$old"
   [ ! -d "$dest" ] || mv "$dest" "$old"
   mkdir -p "$dest"
-  cp -R "$src"/. "$dest"/
+  # git archive leaves out what upstream marks export-ignore.
+  rm -rf "$tmp/archive"
+  mkdir -p "$tmp/archive"
+  git -C "$clone" archive HEAD "$path" | tar -x -C "$tmp/archive"
+  cp -R "$tmp/archive/$path"/. "$dest"/
 
   trim_frontmatter "$dest/SKILL.md" "$tmp/removed" > "$tmp/SKILL.md"
   cat "$tmp/SKILL.md" > "$dest/SKILL.md"

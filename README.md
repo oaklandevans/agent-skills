@@ -65,13 +65,16 @@ Don't edit those folders by hand: the next sync overwrites them. To add
 another skill, add a line to `upstream.txt` (only for licenses that allow
 copying, such as MIT or Apache 2.0) and run the script.
 
-The script changes one thing in the copies: it removes `SKILL.md`
-frontmatter fields outside the standard set (`name`, `description`,
-`license`, `compatibility`, `metadata`), such as `disable-model-invocation`.
-Some agents honor those fields and others ignore them, so removing them makes
-a skill behave the same in every agent. Each `UPSTREAM.md` lists the fields
-removed from that skill. `./install.sh --check` rejects any non-standard
-field that is left.
+The script changes two things in the copies:
+
+- It leaves out files the source repo marks as not needed at run time
+  (`export-ignore` in its `.gitattributes`), such as demo images.
+- It removes `SKILL.md` frontmatter fields outside the standard set (`name`,
+  `description`, `license`, `compatibility`, `metadata`), such as
+  `disable-model-invocation`. Some agents honor those fields and others
+  ignore them, so removing them makes a skill behave the same in every
+  agent. Each `UPSTREAM.md` lists the fields removed from that skill.
+  `./install.sh --check` rejects any non-standard field that is left.
 
 ## Keep private info out (this repo is public)
 
@@ -89,7 +92,10 @@ staged yet, with:
 .githooks/pre-commit --all
 ```
 
-If it flags a line that is safe, add `privacy-check: allow` to that line.
+If it flags a line that is safe, add `privacy-check: allow` to that line. If
+the line is in a skill copied from another repo, list it in
+[`.githooks/privacy-allow.txt`](.githooks/privacy-allow.txt) instead, because
+the next sync would overwrite the comment.
 
 The same check (`./install.sh --check`) runs on GitHub for every pull request
 and push to `main` ([`check.yml`](.github/workflows/check.yml)), so it still
@@ -113,6 +119,7 @@ folder. Claude Code reads `.claude/skills/`, so add a symlink there too.
 | [finishing-a-development-branch](finishing-a-development-branch/SKILL.md) | Check tests pass, then choose whether to merge, open a PR, keep or discard a finished branch (from [obra/superpowers](https://github.com/obra/superpowers)) |
 | [frontend-design](frontend-design/SKILL.md) | Visual design direction for new or reworked UI: aesthetics, typography, avoiding templated defaults (from [anthropics/skills](https://github.com/anthropics/skills)) |
 | [how](how/SKILL.md) | Explain how part of the codebase works, or where new code should live, through a read-only exploring subagent (from [pstack](https://github.com/cursor/plugins/tree/main/pstack)) |
+| [last30days](last30days/SKILL.md) | Research what people said about a topic in the last 30 days across Reddit, X, YouTube, Hacker News, Polymarket, GitHub and the web, then write a cited brief. Needs Python 3.12+; API keys for more sources are optional and read from environment variables (from [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)) |
 | [playwright-expert](playwright-expert/SKILL.md) | Write and fix Playwright end-to-end tests: page objects, fixtures, API mocking, CI, flaky tests (from [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills)) |
 | [principle-boundary-discipline](principle-boundary-discipline/SKILL.md) | Validate data and handle errors where it enters the system, trust types inside, and keep business logic in pure functions (from [pstack](https://github.com/cursor/plugins/tree/main/pstack)) |
 | [principle-type-system-discipline](principle-type-system-discipline/SKILL.md) | Make the compiler reject impossible states: distinct types for look-alike primitives, external data parsed at the boundary, types derived from schemas (from [pstack](https://github.com/cursor/plugins/tree/main/pstack)) |
